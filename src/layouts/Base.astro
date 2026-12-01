@@ -34,6 +34,13 @@ const GTM = 'GTM-WT68T4T2';
 <!doctype html>
 <html lang={htmlLang} prefix="og: https://ogp.me/ns#">
 <head>
+  <!-- Google tag (G-KBZ9P98CRY), managed in Google Analytics > Admin > Data streams > Google tag -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=G-KBZ9P98CRY"></script>
+  <script is:inline>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+  </script>
   <script is:inline define:vars={{ GTM }}>
     (function (w, d, s, l, i) {
       w[l] = w[l] || []; w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
