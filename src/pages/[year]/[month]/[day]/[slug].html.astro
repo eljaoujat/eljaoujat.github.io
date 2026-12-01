@@ -1,0 +1,16 @@
+---
+import { render } from 'astro:content';
+import { getPosts } from '../../../../lib/posts';
+import Post from '../../../../layouts/Post.astro';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => {
+    const [, year, month, day] = post.url.split('/');
+    return { params: { year, month, day, slug: post.slug }, props: { post } };
+  });
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+<Post post={post}><Content /></Post>

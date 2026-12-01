@@ -1,0 +1,12 @@
+---
+import Base from './Base.astro';
+const { frontmatter } = Astro.props;
+const path = Astro.url.pathname;
+const nav = path.startsWith('/about') ? 'about' : path.startsWith('/contact') ? 'contact' : '';
+---
+<Base title={frontmatter.title} description={frontmatter.description} nav={nav} type="article">
+  <article class="ye-article">
+    <h1>{frontmatter.title}</h1>
+    <div class="ye-article-body"><slot /></div>
+  </article>
+</Base>

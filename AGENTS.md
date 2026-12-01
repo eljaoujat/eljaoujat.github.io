@@ -4,52 +4,51 @@ Guide for code agents working on this repo: the source of the blog of Youssef El
 
 ## Overview
 
-- Static site built by **Jekyll** (via the `github-pages` gem), Markdown through **kramdown**, no JS build step.
-- Deploy: push to `master` → GitHub Pages builds and publishes automatically. No custom build CI.
-- The repo also hosts **podcast RSS feeds** (Said Kamli, Farid Ansari) and **Eclipse p2 update sites** (ImpEx editor plugin). The feeds are consumed via `raw.githubusercontent.com/.../master/...`, so **the `master` branch is production**.
+- Static site built with **Astro** (migrated from Jekyll). Markdown content collection, no client framework.
+- Deploy: push to `master` → `.github/workflows/deploy.yml` runs `astro check` + `astro build` and publishes `dist/` via **GitHub Pages (source = "GitHub Actions")**. PRs only build.
+- The repo also hosts **podcast RSS feeds** (Said Kamli, Farid Ansari) and **Eclipse p2 update sites**. The feeds are consumed via `raw.githubusercontent.com/.../master/...`, so **the `master` branch is production** and `about/podcasts/` must stay where it is.
 - Content language: mix of EN and FR (posts), AR (podcasts).
-- Other branches: `multingual_site`, `refonte_blog`, `feature/poc`, plus Dependabot branches (bundler).
 
 ## Structure
 
 | Path | Role |
 |---|---|
-| `_config.yml` | Jekyll config (permalink `/:year/:month/:day/:title.html`, kramdown, port 4000) |
-| `_layouts/` | `default.html` (head, GTM, favicons, feed links), `home.html`, `post.html` |
-| `_includes/` | Fragments: disqus, highlight, prettify, sidebar controller, autoreload |
-| `_posts/` | 4 posts: `YYYY-MM-DD-slug.md` (impex-editor, jenkinsbot, avitobot, first post) |
-| `_data/post_lang.yml` | Language label (EN/FR) per post URL, displayed on the home page. **Add an entry for each new post.** |
-| `index.html` | Home page (`layout: home`), "selected" post featured via `featured_url` |
-| `about/`, `archive/`, `contact/`, `projects/`, `podcast/` | Static pages (md/html). `about/podcasts/` contains the feeds |
-| `stylesheets/` | `editorial.css` (current design, `ye-*` classes), `styles.css`, `syntax.css`, `pygment_trac.css` (legacy) |
-| `images/`, `favicons/`, `javascripts/` | Static assets |
-| `atom.xml`, `sitemap.xml`, `robots.txt`, `404.html` | Liquid-generated feeds/SEO (front matter present → processed by Jekyll) |
-| `updates/`, `updates_thycho/` | Eclipse p2 repositories (binary jars, `p2.index`). **Do not edit by hand** |
-| `labs/`, `src/` | Archived artifacts (jenkinsbot, Eclipse plugin jar, a lone Java file) |
-| `tools/` | Python podcast publishing/validation scripts |
-| `tests/test_podcast_tools.py` | Python unit tests for the tools |
+| `astro.config.mjs` | Astro config (site URL, sitemap, Jekyll-compat integrations) |
+| `tools/astro-copy-static.mjs` | Integrations: copy `about/podcasts`, `updates*`, `labs` into `dist/`; flatten `slug.html/index.html` → `slug.html` |
+| `src/content/posts/` | Posts `YYYY-MM-DD-slug.md` → URL `/YYYY/MM/DD/slug.html` (same as Jekyll). Front matter: `title`, `description`, `og_image_url`, `lang` (EN/FR), `draft` |
+| `src/content.config.ts` | Posts schema (validated at build) |
+| `src/layouts/` | `Base.astro` (head, GTM, feeds, nav), `Post.astro`, `Page.astro` (md pages) |
+| `src/pages/` | `index.astro` (home, `FEATURED_URL`), `about/`, `contact/`, `archive/`, `projects/`, post route, `atom.xml.ts` |
+| `public/` | Served as-is: `images/`, `favicons/`, `stylesheets/` (`editorial.css`, `ye-*` classes), `podcast/index.html` (standalone page), `404.html`, `robots.txt` |
+| `about/podcasts/` | Podcast feeds + manifests (**not moved**, copied to `dist/` at build) |
+| `updates/`, `updates_thycho/`, `labs/` | Eclipse p2 repos / archives. **Do not edit by hand** (copied to `dist/` at build) |
+| `tools/`, `tests/` | Python podcast scripts + unit tests |
 
 ## Commands
 
-Local site (Ruby + Bundler):
+Local site (Node >= 20.19):
 
 ```bash
-bundle install
-bundle exec jekyll serve          # http://localhost:4000
-bundle exec jekyll build          # output in _site/ (git-ignored)
+npm install
+npm run dev        # http://localhost:4321 with hot reload
+npm run preview    # production build + serve dist/ (closest to GitHub Pages)
+npm run build      # output in dist/ (git-ignored)
+npm run check      # astro check (types + content schema)
 ```
+
+Note: `about/podcasts`, `updates*`, `labs` are only present in `dist/` (build/preview), not in `npm run dev`.
 
 Podcast tools (Python 3):
 
 ```bash
-bash tools/setup_podcast_env.sh                       # creates .venv-podcast (PyYAML, internetarchive)
-python3 -m unittest discover -s tests -v              # unit tests (same as CI)
+bash tools/setup_podcast_env.sh
+python3 -m unittest discover -s tests -v
 python3 tools/podcast_validate.py about/podcasts/saidkamlifeed.xml   # [--check-remote]
 python3 tools/podcast_validate.py about/podcasts/ansarifeed.xml
 python3 tools/podcast_publish.py "<YOUTUBE_URL>" --podcast saidkamli --dry-run
 ```
 
-`podcast_publish.py` options: `--podcast {saidkamli|ansari}`, `--dry-run`, `--no-git`, `--no-push`, `--config`, `--work-dir`. A real run needs `yt-dlp`, `ffmpeg/ffprobe`, and `ia` (internetarchive, configured via `ia configure`). It uploads the audio to archive.org, updates the feed XML + manifest, **then commits and pushes to `master`** (message `podcast: publish <name> episode <id>`).
+`podcast_publish.py` options: `--podcast {saidkamli|ansari}`, `--dry-run`, `--no-git`, `--no-push`, `--config`, `--work-dir`. A real run needs `yt-dlp`, `ffmpeg/ffprobe`, and `ia`. It uploads audio to archive.org, updates feed XML + manifest, **then commits and pushes to `master`**.
 
 ## Podcasts
 
@@ -61,18 +60,18 @@ python3 tools/podcast_publish.py "<YOUTUBE_URL>" --podcast saidkamli --dry-run
 
 ## Conventions
 
-- **New post**: `_posts/YYYY-MM-DD-slug.md` with front matter `title`, `layout: post`, `og_image_url`, `description`; add `"/YYYY/MM/DD/slug.html": "EN|FR"` to `_data/post_lang.yml`; images in `images/`.
-- Styling: use the `ye-*` classes in `stylesheets/editorial.css`; don't touch the legacy sheets unless necessary.
-- Every page must include the canonical link, the GTM snippet (`GTM-WT68T4T2`) and the feed links via `_layouts/default.html`; `podcast/index.html` is standalone (own `<head>`) and must be kept consistent by hand.
-- Commits: free-form history, mostly `podcast: ...` / `update ...` / `fix ...`. Prefer the conventional-commit format (`feat|fix|docs|chore: ...`) for new commits; keep podcast commits in the `podcast: publish ...` format generated by the script.
-- `.gitignore` excludes `_site/`, `.sass-cache/`, `.jekyll-metadata`, `.venv-podcast/`, `__pycache__/`, and `src/GeneralPreferencePage.java`, `tests/test_podcast_tools.py` (**note**: the latter is ignored yet CI depends on it; use `git add -f` if modified, or fix the `.gitignore`).
-- Dependabot: weekly bundler updates (major versions ignored).
+- **New post**: `src/content/posts/YYYY-MM-DD-slug.md` with front matter `title`, `description`, `og_image_url`, `lang`; images in `public/images/`. No `_data` table anymore.
+- Styling: use the `ye-*` classes in `public/stylesheets/editorial.css`.
+- Every page must include canonical link, GTM snippet (`GTM-WT68T4T2`) and feed links via `src/layouts/Base.astro`; `public/podcast/index.html` and `public/404.html` are standalone (own `<head>`) and must be kept consistent by hand.
+- Commits: conventional-commit format (`feat|fix|docs|chore: ...`); podcast commits stay `podcast: publish ...`.
+- `.gitignore` excludes `node_modules/`, `dist/`, `.astro/`, `.venv-podcast/`, `__pycache__/`, `src/GeneralPreferencePage.java`, `tests/test_podcast_tools.py` (**note**: the latter is ignored yet CI depends on it; use `git add -f` if modified).
+- Dependabot: weekly npm + monthly GitHub Actions (major versions ignored for npm).
 
 ## Pitfalls / Warnings
 
-- Never commit secrets (the archive.org config lives in `~/.config/internetarchive/ia.ini`, outside the repo).
+- Never commit secrets (archive.org config lives in `~/.config/internetarchive/ia.ini`).
 - Don't rename/move feed files: their public URLs are registered with podcast apps.
-- Changing a post's permalink (title/date/slug) breaks URLs, `_data/post_lang.yml`, `sitemap.xml` and `featured_url` in `index.html`.
-- `Gemfile` uses `http://rubygems.org` and the `pygments.rb ~> 0.6.0` dependency; `Gemfile.lock` is versioned: let Dependabot manage upgrades.
-- Always run `bundle exec jekyll build` and verify there are no errors/warnings before pushing site changes; run the unit tests + validation before pushing feed changes.
-- `updates/` and `updates_thycho/` (p2 repos) are consumed by Eclipse: any partial modification corrupts the installation.
+- Changing a post's filename (date/slug) breaks its URL and `FEATURED_URL` in `src/pages/index.astro`.
+- Run `npm run check && npm run build` before pushing site changes; unit tests + validation before pushing feed changes.
+- `updates/` and `updates_thycho/` are consumed by Eclipse: any partial modification corrupts the installation.
+- GitHub repo setting required once: Settings → Pages → Source = **GitHub Actions**.

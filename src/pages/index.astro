@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import { getPosts } from '../lib/posts';
+
+const FEATURED_URL = '/2015/04/24/impex-editor.html';
+const posts = await getPosts();
+const featured = posts.find((p) => p.url === FEATURED_URL);
+const others = posts.filter((p) => p.url !== FEATURED_URL).slice(0, 6);
+---
+<Base
+  title="Youssef El Jaoujat — Solution Architecture & E-commerce"
+  description="Architecture notes by Youssef El Jaoujat on e-commerce platforms, integration, performance and reliability."
+  nav="writing"
+>
+  <div class="ye-intro">
+    <div class="ye-kicker">Solution architecture &middot; E-commerce</div>
+    <h1>Architecture decisions.<br />Real-world constraints.</h1>
+    <p class="ye-lead">Notes on evolving software platforms, connecting systems, and understanding the trade-offs that shape them.</p>
+  </div>
+
+  <div class="ye-grid">
+    <div>
+      {featured && (
+        <article class="ye-feature">
+          <div class="ye-label">Selected from the archives &middot; {featured.date.getUTCFullYear()} &middot; {featured.data.lang}</div>
+          <h2>Writing SAP-Hybris ImpEx with Style</h2>
+          <p>An Eclipse plugin for working with ImpEx: syntax highlighting, content assistance and integration with SAP Hybris.</p>
+          <a class="ye-read" href={featured.url}>Read the article &rarr;</a>
+        </article>
+      )}
+
+      <section class="ye-archive">
+        <h3>From the archives</h3>
+        {others.map((post) => (
+          <div class="ye-row">
+            <span class="ye-date">{post.date.getUTCFullYear()}</span>
+            <a href={post.url}>{post.data.title} <span class="ye-status">&middot; {post.data.lang}</span></a>
+          </div>
+        ))}
+      </section>
+    </div>
+
+    <aside>
+      <h3>About this space</h3>
+      <p>I&rsquo;m Youssef, a Solution Architect with a Tech Lead background. I write about integration, performance and reliable systems.</p>
+      <a class="ye-read" href="/about/">More about me &rarr;</a>
+
+      <h3 style="margin-top:24px">Topics</h3>
+      <ul class="ye-topics">
+        <li>Architecture decisions</li>
+        <li>Integration &amp; reliability</li>
+        <li>Applied AI</li>
+      </ul>
+    </aside>
+  </div>
+</Base>
