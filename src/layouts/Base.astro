@@ -1,0 +1,83 @@
+---
+import '../../public/stylesheets/editorial.css';
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+  date?: Date;
+  type?: 'website' | 'article';
+  nav?: 'writing' | 'about' | 'contact' | '';
+  wide?: boolean;
+}
+const SITE_NAME = 'Youssef El Jaoujat';
+const DEFAULT_DESC =
+  'Youssef El Jaoujat — Solution Architect (La Poste), e-commerce & SAP Commerce Cloud expert. Articles on architecture, automation and software engineering.';
+const { title, description = DEFAULT_DESC, ogImage, date, type = 'website', nav = '', wide = false } = Astro.props;
+const fullTitle = !title ? SITE_NAME : type === 'website' && Astro.url.pathname === '/' ? title : `${title} — ${SITE_NAME}`;
+const canonical = new URL(Astro.url.pathname.replace(/\.html\/$/, '.html'), Astro.site).href;
+const GTM = 'GTM-WT68T4T2';
+---
+<!doctype html>
+<html lang="en" prefix="og: http://ogp.me/ns#">
+<head>
+  <script is:inline define:vars={{ GTM }}>
+    (function (w, d, s, l, i) {
+      w[l] = w[l] || []; w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+      var f = d.getElementsByTagName(s)[0], j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : '';
+      j.async = true; j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+      f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', GTM);
+  </script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <link rel="canonical" href={canonical} />
+  <meta name="google-site-verification" content="a5ED32pVq4OkWbcT6_wtxvSBwqmSrQCQtO6wKdhtOKc" />
+  <link rel="alternate" type="application/rss+xml" title="farid_ansari" href="https://raw.githubusercontent.com/eljoujat/eljoujat.github.io/master/about/podcasts/ansarifeed.xml" />
+  <link rel="alternate" type="application/rss+xml" title="said_kamli" href="https://raw.githubusercontent.com/eljoujat/eljoujat.github.io/master/about/podcasts/saidkamlifeed.xml" />
+  <link rel="alternate" type="application/atom+xml" title={SITE_NAME} href="/atom.xml" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  {[57, 60, 72, 76, 114, 120, 144, 152, 180].map((s) => <link rel="apple-touch-icon" sizes={`${s}x${s}`} href={`/favicons/apple-icon-${s}x${s}.png`} />)}
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicons/android-icon-192x192.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicons/favicon-96x96.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png" />
+  <meta name="msapplication-TileColor" content="#ffffff" />
+  <meta name="msapplication-TileImage" content="/favicons/ms-icon-144x144.png" />
+  <meta name="theme-color" content="#ffffff" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:site" content="@eljoujat" />
+  <meta name="description" content={description} />
+  {title && <meta property="og:title" content={title} />}
+  <meta property="og:description" content={description} />
+  {ogImage && <meta property="og:image" content={ogImage} />}
+  <meta property="og:url" content={canonical} />
+  <meta property="og:site_name" content="Yocef-Lab" />
+  <meta property="og:type" content={type} />
+  <meta property="og:locale" content="en_GB" />
+  {date && <meta property="article:published_time" content={date.toISOString().slice(0, 10)} />}
+</head>
+<body class:list={['ye-site', { wide }]}>
+  <noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${GTM}`} height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <a class="ye-skip-link" href="#ye-main">Skip to content</a>
+  <div id="ye-blog">
+    <header class="ye-header">
+      <a class="ye-name" href="/">Youssef El Jaoujat<span class="ye-dot">.</span></a>
+      <nav aria-label="Site navigation">
+        <a href="/" aria-current={nav === 'writing' ? 'page' : undefined}>Writing</a>
+        <a href="/about/" aria-current={nav === 'about' ? 'page' : undefined}>About</a>
+        <a href="/contact/" aria-current={nav === 'contact' ? 'page' : undefined}>Contact</a>
+        <a class="ye-external" href="https://github.com/eljoujat" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
+      </nav>
+    </header>
+    <main id="ye-main"><slot /></main>
+    <footer>
+      <span>Youssef El Jaoujat &middot; Architecture notes</span>
+      <a href="https://www.linkedin.com/in/eljaoujat" target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a>
+    </footer>
+  </div>
+  <script is:inline>
+    if (localStorage.getItem('theme') === 'dark') document.body.classList.add('dark-mode');
+  </script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+---
+import Base from './Base.astro';
+import type { Post } from '../lib/posts';
+interface Props { post: Post; }
+const { post } = Astro.props;
+const kicker = post.date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+---
+<Base title={post.data.title} description={post.data.description} ogImage={post.data.og_image_url} date={post.date} type="article" nav="writing">
+  <article class="ye-article">
+    <div class="ye-kicker">{kicker}</div>
+    <h1>{post.data.title}</h1>
+    <div class="ye-article-body"><slot /></div>
+  </article>
+</Base>
