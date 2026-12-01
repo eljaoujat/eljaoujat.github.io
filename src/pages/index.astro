@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { getPosts } from '../lib/posts';
+import { websiteSchema, personSchema } from '../lib/schema';
 
 const FEATURED_URL = '/2015/04/24/impex-editor.html';
 const posts = await getPosts();
@@ -11,6 +12,7 @@ const others = posts.filter((p) => p.url !== FEATURED_URL).slice(0, 6);
   title="Youssef El Jaoujat — Solution Architecture & E-commerce"
   description="Architecture notes by Youssef El Jaoujat on e-commerce platforms, integration, performance and reliability."
   nav="writing"
+  jsonLd={[websiteSchema, personSchema]}
 >
   <div class="ye-intro">
     <div class="ye-kicker">Solution architecture &middot; E-commerce</div>

@@ -28,7 +28,7 @@ The bot is simply a Python script running in the background as a daemon, using S
 
 Things weren’t as simple as they seemed, so I'll explain step by step how I built a functional bot.
 
-### Running Skype in a Docker Container
+## Running Skype in a Docker Container
 
 First, I couldn't run two instances of Skype on the same machine, and I didn’t have another Windows machine available. However, I did have access to the server where Jenkins was installed.
 
@@ -79,7 +79,7 @@ If you get an error related to X11 protocols, run:
 xhost +
 ```
 
-### Installing Python Modules
+## Installing Python Modules
 
 We need two Python modules: `Skype4Py` and `jenkinsapi`. To install them inside the container, update the Dockerfile:
 
@@ -90,7 +90,7 @@ RUN apt-get install -y python-pip && \
     pip install jenkinsapi
 ```
 
-### Mounting the Script into the Container
+## Mounting the Script into the Container
 
 A best practice with Docker is to decouple applications into multiple containers.
 For simplicity, I mapped my local script directory inside the container using the `-v` option:
@@ -99,7 +99,7 @@ For simplicity, I mapped my local script directory inside the container using th
 docker run -it -v /tmp/.X11-unix:/tmp/.X11-unix -v /media/eljaoujat/Linux/job/labs/docker/skype:/scripts -e DISPLAY=unix$DISPLAY --device /dev/snd eljoujat/skype:V1.1
 ```
 
-### Persisting Skype Login
+## Persisting Skype Login
 
 When running the image, Skype launches, but I have to manually accept the Terms of Use and log in each time.
 Since there’s no argument to auto-login, I used Docker's `commit` command to create an image with my logged-in session.
@@ -116,7 +116,7 @@ To get the container ID, run:
 docker ps
 ```
 
-### Accessing the Running Container
+## Accessing the Running Container
 
 To debug inside the running container, I used `nsenter`:
 

@@ -1,17 +1,25 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { copyStaticTrees, flattenHtmlDirs } from './tools/astro-copy-static.mjs';
+import { rehypeImgAttrs } from './tools/rehype-img-attrs.mjs';
 
-// Permalinks Jekyll conservés : /YYYY/MM/DD/slug.html, /about/, /contact/ ...
+// Pages kept out of the index (placeholders) and therefore out of the sitemap.
+const NOINDEX_PATHS = ['/archive/', '/projects/'];
+
+// Jekyll permalinks kept: /YYYY/MM/DD/slug.html, /about/, /contact/ ...
 export default defineConfig({
   site: 'https://eljoujat.github.io',
   trailingSlash: 'ignore',
   build: { format: 'directory' },
+  markdown: { rehypePlugins: [rehypeImgAttrs] },
   integrations: [
-    sitemap({ serialize: (item) => ({ ...item, url: item.url.replace(/\.html\/$/, '.html') }) }),
+    sitemap({
+      filter: (page) => !NOINDEX_PATHS.some((p) => new URL(page).pathname === p),
+      serialize: (item) => ({ ...item, url: item.url.replace(/\.html\/$/, '.html') }),
+    }),
     flattenHtmlDirs(),
-    // Contenu servi tel quel mais conservé à sa place d'origine (URLs raw.githubusercontent
-    // des flux podcast, repos p2 Eclipse) : copié dans dist/ après le build.
+    // Content served as-is but kept in place (raw.githubusercontent feed URLs, p2 sites):
+    // copied into dist/ after the build.
     copyStaticTrees(['about/podcasts', 'updates', 'updates_thycho', 'labs']),
   ],
 });
