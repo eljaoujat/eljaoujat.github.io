@@ -62,7 +62,8 @@ python3 tools/podcast_publish.py "<YOUTUBE_URL>" --podcast saidkamli --dry-run
 
 - **New post**: `src/content/posts/YYYY-MM-DD-slug.md` with front matter `title`, `description`, `og_image_url`, `lang`; images in `public/images/`. No `_data` table anymore.
 - Styling: use the `ye-*` classes in `public/stylesheets/editorial.css`.
-- Every page must include canonical link, GTM snippet (`GTM-WT68T4T2`) and feed links via `src/layouts/Base.astro`; `public/podcast/index.html` and `public/404.html` are standalone (own `<head>`) and must be kept consistent by hand.
+- Analytics: the **Google tag `G-KBZ9P98CRY`** (GA4, managed in GA Admin > Data streams) is loaded directly in the `<head>`; the GTM container `GTM-WT68T4T2` is also loaded but has no GA4 tag: do NOT add a second GA4/Google tag in it (double counting).
+- Every page must include canonical link, the analytics snippets and feed links via `src/layouts/Base.astro`; `public/podcast/index.html` and `public/404.html` are standalone (own `<head>`) and must be kept consistent by hand.
 - Commits: conventional-commit format (`feat|fix|docs|chore: ...`); podcast commits stay `podcast: publish ...`.
 - `.gitignore` excludes `node_modules/`, `dist/`, `.astro/`, `.venv-podcast/`, `__pycache__/`, `src/GeneralPreferencePage.java`, `tests/test_podcast_tools.py` (**note**: the latter is ignored yet CI depends on it; use `git add -f` if modified).
 - Dependabot: weekly npm + monthly GitHub Actions (major versions ignored for npm).
