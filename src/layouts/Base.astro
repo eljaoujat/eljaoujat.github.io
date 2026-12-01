@@ -2,6 +2,7 @@
 import '../../public/stylesheets/editorial.css';
 interface Props {
   title?: string;
+  seoTitle?: string;
   description?: string;
   ogImage?: string;
   date?: Date;
@@ -15,7 +16,7 @@ interface Props {
 const SITE_NAME = 'Youssef El Jaoujat';
 const DEFAULT_DESC =
   'Youssef El Jaoujat — Solution Architect (La Poste), e-commerce & SAP Commerce Cloud expert. Articles on architecture, automation and software engineering.';
-const { title, description = DEFAULT_DESC, ogImage, date, type = 'website', nav = '', wide = false, lang = 'EN', noindex = false, jsonLd = [] } = Astro.props;
+const { title, seoTitle, description = DEFAULT_DESC, ogImage, date, type = 'website', nav = '', wide = false, lang = 'EN', noindex = false, jsonLd = [] } = Astro.props;
 const SITE = Astro.site!;
 const htmlLang = lang === 'FR' ? 'fr' : 'en';
 const ogLocale = lang === 'FR' ? 'fr_FR' : 'en_GB';
@@ -26,7 +27,7 @@ const socialImage = absolute(ogImage ?? DEFAULT_OG_IMAGE);
 const socialTitle = title ?? SITE_NAME;
 const desc = description.trim();
 const isDefaultImage = !ogImage;
-const fullTitle = !title ? SITE_NAME : type === 'website' && Astro.url.pathname === '/' ? title : `${title} — ${SITE_NAME}`;
+const fullTitle = seoTitle ? seoTitle : !title ? SITE_NAME : type === 'website' && Astro.url.pathname === '/' ? title : `${title} — ${SITE_NAME}`;
 const canonical = new URL(Astro.url.pathname.replace(/\.html\/$/, '.html'), Astro.site).href;
 const GTM = 'GTM-WT68T4T2';
 ---

@@ -15,7 +15,7 @@ Guide for code agents working on this repo: the source of the blog of Youssef El
 |---|---|
 | `astro.config.mjs` | Astro config (site URL, sitemap, Jekyll-compat integrations) |
 | `tools/astro-copy-static.mjs` | Integrations: copy `about/podcasts`, `updates*`, `labs` into `dist/`; flatten `slug.html/index.html` → `slug.html` |
-| `src/content/posts/` | Posts `YYYY-MM-DD-slug.md` → URL `/YYYY/MM/DD/slug.html` (same as Jekyll). Front matter: `title`, `description`, `og_image_url`, `lang` (EN/FR), `draft` |
+| `src/content/posts/` | Posts `YYYY-MM-DD-slug.md` → URL `/YYYY/MM/DD/slug.html` (same as Jekyll). Front matter: `title`, `seo_title` (optional full `<title>`, <= 60 chars), `description` (<= 160), `og_image_url` (optional, 1200x630; default `public/images/og-default.png`), `lang` (EN/FR), `draft`. Social card sources: `tools/og-*.html` (screenshot with headless Chrome) |
 | `src/content.config.ts` | Posts schema (validated at build) |
 | `src/layouts/` | `Base.astro` (head, GTM, feeds, nav), `Post.astro`, `Page.astro` (md pages) |
 | `src/pages/` | `index.astro` (home, `FEATURED_URL`), `about/`, `contact/`, `archive/`, `projects/`, post route, `atom.xml.ts` |

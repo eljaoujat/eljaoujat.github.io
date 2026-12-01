@@ -8,6 +8,7 @@ export const person = {
   name: 'Youssef El Jaoujat',
   url: `${SITE}/about/`,
   jobTitle: 'Solution Architect',
+  worksFor: { '@type': 'Organization', name: 'La Poste' },
   sameAs: ['https://github.com/eljoujat', 'https://www.linkedin.com/in/eljaoujat'],
 };
 
