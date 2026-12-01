@@ -46,7 +46,7 @@ Avec un agent, c'est l'appelant qui décide, au fil de la conversation. Il lui f
 
 Autrement dit, un marchand qui a déjà une API headless propre a fait une grande partie du chemin. Il lui reste à traduire.
 
-![Schéma : le même moteur SAP Commerce Cloud appelé par des agents via UCP, et par les canaux classiques via l'API OCC](/images/ucp/ucp-vs-api.webp)
+![Schéma : le même moteur SAP Commerce Cloud appelé par des agents via UCP, et par les canaux classiques via l'API OCC](/images/ucp/ucp-vs-api-animated.gif)
 
 ## Trois scénarios d'intégration
 
