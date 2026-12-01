@@ -1,6 +1,8 @@
 ---
 title: "Les agents IA achètent déjà. Votre API headless est la porte d'entrée."
+seo_title: "Agents IA et API headless : ouvrir son e-commerce avec UCP"
 description: "Les agents IA passent déjà commande. Si vous avez une API headless, un adaptateur UCP suffit souvent pour leur ouvrir la porte."
+og_image_url: "/images/ucp/og-ucp-agentic-commerce.png"
 lang: FR
 ---
 Une commande passée par un agent IA vaut 1,7 fois plus qu'une commande humaine. Et près d'une sur deux échoue.

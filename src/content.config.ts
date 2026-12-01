@@ -6,6 +6,8 @@ const posts = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/posts' }),
   schema: z.object({
     title: z.string(),
+    // Full <title> for search results (aim for <= 60 chars). Defaults to "<title> — <site>".
+    seo_title: z.string().optional(),
     description: z.string().optional(),
     og_image_url: z.string().optional(),
     lang: z.enum(['EN', 'FR']).default('EN'),

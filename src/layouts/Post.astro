@@ -1,11 +1,21 @@
 ---
 import Base from './Base.astro';
 import type { Post } from '../lib/posts';
+import { blogPostingSchema, breadcrumbSchema, person } from '../lib/schema';
 interface Props { post: Post; }
 const { post } = Astro.props;
-const kicker = post.date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+const kicker = post.date.toLocaleDateString(post.data.lang === 'FR' ? 'fr-FR' : 'en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+const url = new URL(post.url, Astro.site).href;
+const image = new URL((post.data.og_image_url ?? '/images/og-default.png').replace(/^http:\/\/eljoujat\.github\.io/, 'https://eljoujat.github.io'), Astro.site).href;
+const jsonLd = [
+  { ...blogPostingSchema({ url, title: post.data.title, description: post.data.description, image, date: post.date, lang: post.data.lang }), author: person, publisher: person },
+  breadcrumbSchema([
+    { name: 'Writing', url: Astro.site!.href },
+    { name: post.data.title, url },
+  ]),
+];
 ---
-<Base title={post.data.title} description={post.data.description} ogImage={post.data.og_image_url} date={post.date} type="article" nav="writing">
+<Base title={post.data.title} seoTitle={post.data.seo_title} description={post.data.description} ogImage={post.data.og_image_url} date={post.date} type="article" nav="writing" lang={post.data.lang} jsonLd={jsonLd}>
   <article class="ye-article">
     <div class="ye-kicker">{kicker}</div>
     <h1>{post.data.title}</h1>
