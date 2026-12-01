@@ -1,6 +1,7 @@
 ---
 title: "Du headless au commerce agentique : UCP comme suite naturelle"
 description: "Les agents IA commencent à passer commande. Comment un marchand headless, par exemple sur SAP Commerce Cloud, peut s'ouvrir à eux avec UCP, un adaptateur et la bonne observabilité."
+og_image_url: "https://eljoujat.github.io/images/ucp/ucp-vs-api.webp"
 lang: FR
 ---
 ## Les agents commencent à acheter
@@ -50,7 +51,7 @@ Avec un agent, c'est l'appelant qui décide, au fil de la conversation. Il lui f
 
 Autrement dit, un marchand qui a déjà une API headless propre a fait une grande partie du chemin. Il lui reste à traduire.
 
-<!-- image à ajouter : Schéma : le même moteur SAP Commerce Cloud appelé par des agents via UCP, et par les canaux classiques via l'API OCC -->
+![Schéma : le même moteur SAP Commerce Cloud appelé par des agents via UCP, et par les canaux classiques via l'API OCC](/images/ucp/ucp-vs-api.webp)
 
 ## Trois scénarios d'intégration
 
@@ -62,7 +63,7 @@ Certaines plateformes intègrent UCP nativement, comme Shopify ou Salesforce Com
 
 C'est le chemin le plus court. La limite, c'est que le périmètre exposé suit le rythme de l'éditeur. Une règle métier très spécifique, un parcours B2B ou une promotion complexe ne seront pas forcément couverts. Il faut vérifier capability par capability ce qui est réellement pris en charge.
 
-<!-- image à ajouter : Scénario 1 : l'agent IA appelle UCP exposé nativement par la plateforme e-commerce, reliée à l'ERP, l'OMS et le PSP -->
+![Scénario 1 : la plateforme parle déjà UCP — l'agent IA appelle l'UCP natif, relié à la plateforme e-commerce, à l'ERP, à l'OMS et au PSP](/images/ucp/scenario-1.webp)
 
 ### Scénario 2 : une API headless et un adaptateur UCP
 
@@ -79,7 +80,7 @@ Une règle d'architecture me semble essentielle : l'adaptateur traduit, il ne d�
 
 Ce scénario a deux avantages. On réutilise l'API et les règles déjà en place, sans refonte. Et on choisit finement ce qu'on expose aux agents. Le prix à payer : un composant de plus à opérer, et les versions d'UCP à suivre.
 
-<!-- image à ajouter : Scénario 2 : l'agent IA passe par un adaptateur UCP qui traduit vers l'API headless existante, avec l'observabilité branchée sur l'adaptateur -->
+![Scénario 2 : l'agent IA passe par un adaptateur UCP qui traduit vers l'API headless existante, avec l'observabilité branchée sur l'adaptateur](/images/ucp/scenario-2.webp)
 
 ### Scénario 3 : vos clients branchent leurs propres agents
 
@@ -87,7 +88,7 @@ Une fois l'adaptateur en place, il ne sert pas qu'aux agents grand public comme 
 
 L'adaptateur devient alors un point d'entrée unique pour tous les agents. Il porte des responsabilités en plus : des quotas et des droits par agent, une file d'attente pour absorber les pics, et une reprise sur erreur qui ne crée jamais de doublon.
 
-<!-- image à ajouter : Scénario 3 : les agents achats, réassort et service client des clients passent par le même adaptateur UCP -->
+![Scénario 3 : les agents achats, réassort et service client des clients passent par le même adaptateur UCP](/images/ucp/scenario-3.webp)
 
 ## L'observabilité, le point qu'on oublie
 
