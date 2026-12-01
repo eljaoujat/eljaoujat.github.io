@@ -8,14 +8,9 @@ lang: FR
 
 Les agents IA ne se contentent plus de recommander des produits : ils passent commande. Les chiffres publiés par [Forter](https://www.forter.com/blog/agentic-transaction-data/) en novembre 2026, sur 60 jours de transactions de son réseau, donnent une première mesure.
 
-| Indicateur | Valeur |
-| --- | --- |
-| Part des commandes passées par un agent | Environ 1 sur 10 000 |
-| Évolution | 25 fois plus de commandes d'agents par jour qu'au premier semestre 2026 |
-| Marchands concernés sur 30 jours | 60 % ont reçu au moins une commande d'agent, 9 % plus de 100 |
-| Panier moyen | 227 $ pour un agent, 133 $ pour un humain |
+Sur ces 60 jours, environ une commande sur 10 000 a été passée par un agent. Le volume est faible, mais il progresse vite : on compte 25 fois plus de commandes d'agents par jour qu'au premier semestre 2026. Sur 30 jours, 60 % des marchands du réseau ont reçu au moins une commande d'agent, et 9 % en ont reçu plus de 100. Le panier moyen atteint 227 $ pour un agent, contre 133 $ pour un humain.
 
-Le trafic se concentre déjà sur quelques agents : Muse en porte 49 %, l'agent de ChatGPT 22 %, Grok 14 % et Instinct 9 %. Le volume reste faible, mais la pente est forte, et ces commandes pèsent plus lourd que la moyenne.
+Le trafic se concentre déjà sur quelques agents : Muse en porte 49 %, l'agent de ChatGPT 22 %, Grok 14 % et Instinct 9 %.
 
 L'autre face du sujet, c'est l'échec. Une étude Visa citée par Forter mesure un taux de réussite moyen de 57,2 % sur 15 parcours d'achat. Forter observe aussi qu'un checkout en headless prend 5 à 10 secondes, contre 5 à 10 minutes quand l'agent pilote un navigateur comme un humain.
 
@@ -106,13 +101,15 @@ Enfin, il faut surveiller les comportements anormaux. Toujours selon Forter, la 
 
 Avec un point d'entrée standard, vos clients peuvent brancher leur solution agentique sur votre système e-commerce sans projet d'intégration spécifique. Quelques cas d'usage concrets :
 
-| Cas d'usage | Ce que fait l'agent | Ce que l'architecture doit garantir |
-| --- | --- | --- |
-| Commandes en masse B2B | Passe des centaines de lignes ou de commandes à partir d'un besoin d'achat | Quotas par client, file d'attente, prix contractuels respectés |
-| Retries automatiques | Relance une commande après une erreur réseau ou un timeout | Clés d'idempotence : la même demande ne crée jamais deux commandes |
-| Réassort | Recommande quand le stock du client passe sous un seuil | Droits limités par agent, plafond de montant, validation humaine au-delà |
-| Self-service pour agents | Suit une commande, demande un retour, récupère une facture | Capability de commande et webhooks, sans passer par le service client |
-| Questions avant achat | Interroge les conditions de livraison ou de retour | Capability de questions-réponses alimentée par les pages de politique |
+**Commandes en masse en B2B.** L'agent passe des centaines de lignes ou de commandes à partir d'un besoin d'achat. L'architecture doit alors garantir des quotas par client, une file d'attente et le respect des prix contractuels.
+
+**Retries automatiques.** L'agent relance une commande après une erreur réseau ou un timeout. Les clés d'idempotence assurent que la même demande ne crée jamais deux commandes.
+
+**Réassort.** L'agent recommande une commande quand le stock du client passe sous un seuil. Chaque agent a des droits limités et un plafond de montant, avec une validation humaine au-delà.
+
+**Self-service pour agents.** L'agent suit une commande, demande un retour ou récupère une facture, sans passer par le service client. Cela repose sur une capability de commande et sur des webhooks.
+
+**Questions avant achat.** L'agent interroge les conditions de livraison ou de retour. Une capability de questions-réponses, alimentée par les pages de politique du site, lui répond.
 
 Le point commun de ces cas, c'est la robustesse. Un humain qui voit une erreur réessaie une fois ; un agent peut réessayer cent fois en une minute. L'idempotence, les quotas et la reprise sur erreur ne sont plus des détails techniques : ce sont des conditions pour ouvrir la porte en confiance.
 
