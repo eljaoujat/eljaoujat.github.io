@@ -321,6 +321,36 @@ body.ye-site.dark-mode {
   max-width: 100%;
   height: auto;
 }
+.ye-article-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8px 0 24px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.ye-article-body th,
+.ye-article-body td {
+  text-align: left;
+  vertical-align: top;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--ye-line);
+}
+.ye-article-body th {
+  font-weight: 600;
+  background: var(--ye-wash);
+  border-bottom: 2px solid var(--ye-line);
+  color: var(--ye-ink);
+}
+.ye-article-body tbody tr:last-child td {
+  border-bottom: 0;
+}
+@media (max-width: 640px) {
+  .ye-article-body table {
+    display: block;
+    overflow-x: auto;
+    font-size: 14px;
+  }
+}
 .ye-article-body pre {
   background: var(--ye-wash);
   padding: 14px 16px;
