@@ -5,20 +5,28 @@ import TopicLinks from '../components/TopicLinks.astro';
 import { blogPostingSchema, breadcrumbSchema, person } from '../lib/schema';
 interface Props { post: Post; }
 const { post } = Astro.props;
-const kicker = post.date.toLocaleDateString(post.data.lang === 'FR' ? 'fr-FR' : 'en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+const locale = post.data.lang === 'FR' ? 'fr-FR' : 'en-US';
+const formatDate = (d: Date) => d.toLocaleDateString(locale, { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+const kicker = formatDate(post.date);
+const updated = post.data.updated;
+const labels = post.data.lang === 'FR' ? { by: 'Par', updated: 'Mis à jour le' } : { by: 'By', updated: 'Updated' };
 const url = new URL(post.url, Astro.site).href;
 const image = new URL((post.data.og_image_url ?? '/images/og-default.png').replace(/^http:\/\/eljoujat\.github\.io/, 'https://eljoujat.github.io'), Astro.site).href;
 const jsonLd = [
-  { ...blogPostingSchema({ url, title: post.data.title, description: post.data.description, image, date: post.date, lang: post.data.lang }), author: person, publisher: person },
+  { ...blogPostingSchema({ url, title: post.data.title, description: post.data.description, image, date: post.date, updated, lang: post.data.lang }), author: person, publisher: person },
   breadcrumbSchema([
     { name: 'Writing', url: Astro.site!.href },
     { name: post.data.title, url },
   ]),
 ];
 ---
-<Base title={post.data.title} seoTitle={post.data.seo_title} description={post.data.description} ogImage={post.data.og_image_url} date={post.date} type="article" nav="writing" lang={post.data.lang} postTopics={post.data.topics} jsonLd={jsonLd}>
+<Base title={post.data.title} seoTitle={post.data.seo_title} description={post.data.description} ogImage={post.data.og_image_url} date={post.date} modified={updated} type="article" nav="writing" lang={post.data.lang} postTopics={post.data.topics} jsonLd={jsonLd}>
   <article class="ye-article">
-    <div class="ye-kicker">{kicker}</div>
+    <div class="ye-kicker">
+      <time datetime={post.date.toISOString().slice(0, 10)}>{kicker}</time>{' '}
+      {updated && <>&middot; {labels.updated} <time datetime={updated.toISOString().slice(0, 10)}>{formatDate(updated)}</time>{' '}</>}
+      &middot; {labels.by} <a href="/about/" rel="author">Youssef El Jaoujat</a>
+    </div>
     <h1>{post.data.title}</h1>
     <TopicLinks topics={post.data.topics} />
     <div class="ye-article-body"><slot /></div>

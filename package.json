@@ -17,10 +17,12 @@
     "@astrojs/rss": "^4.0.0",
     "@astrojs/sitemap": "^3.0.0",
     "astro": "^7.4.7",
-    "image-size": "^2.3.0"
+    "image-size": "^2.3.0",
+    "sanitize-html": "^2.18.2"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@types/sanitize-html": "^2.16.2",
     "typescript": "^5.9.3"
   }
 }

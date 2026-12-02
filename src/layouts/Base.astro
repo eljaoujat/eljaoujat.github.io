@@ -6,6 +6,7 @@ interface Props {
   description?: string;
   ogImage?: string;
   date?: Date;
+  modified?: Date;
   type?: 'website' | 'article';
   nav?: 'writing' | 'about' | 'contact' | '';
   wide?: boolean;
@@ -17,7 +18,7 @@ interface Props {
 const SITE_NAME = 'Youssef El Jaoujat';
 const DEFAULT_DESC =
   'Youssef El Jaoujat — Solution Architect (La Poste), e-commerce & SAP Commerce Cloud expert. Articles on architecture, automation and software engineering.';
-const { title, seoTitle, description = DEFAULT_DESC, ogImage, date, type = 'website', nav = '', wide = false, lang = 'EN', postTopics = [], noindex = false, jsonLd = [] } = Astro.props;
+const { title, seoTitle, description = DEFAULT_DESC, ogImage, date, modified, type = 'website', nav = '', wide = false, lang = 'EN', postTopics = [], noindex = false, jsonLd = [] } = Astro.props;
 const SITE = Astro.site!;
 const path = Astro.url.pathname;
 const contentGroup = type === 'article' && date ? 'article' : path === '/' ? 'home' : path.startsWith('/topics/') ? 'topic' : 'page';
@@ -89,6 +90,7 @@ const canonical = new URL(Astro.url.pathname.replace(/\.html\/$/, '.html'), Astr
   <meta property="og:type" content={type} />
   <meta property="og:locale" content={ogLocale} />
   {date && <meta property="article:published_time" content={date.toISOString()} />}
+  {modified && <meta property="article:modified_time" content={modified.toISOString()} />}
   {type === 'article' && date && <meta property="article:author" content={SITE.href + 'about/'} />}
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@eljoujat" />

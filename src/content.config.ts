@@ -12,6 +12,8 @@ const posts = defineCollection({
     seo_title: z.string().optional(),
     description: z.string().optional(),
     og_image_url: z.string().optional(),
+    // Set when an article is materially revised: drives dateModified, the visible "Updated" date and the feed.
+    updated: z.coerce.date().optional(),
     lang: z.enum(['EN', 'FR']).default('EN'),
     // Clickable topics: must be keys of src/lib/topics.ts
     topics: z.array(z.enum(TOPIC_SLUGS)).default([]),
