@@ -26,7 +26,7 @@ Guide for code agents working on this repo: the source of the blog of Youssef El
 
 ## Commands
 
-Local site (Node >= 20.19):
+Local site (Node >= 22.23.4):
 
 ```bash
 npm install
