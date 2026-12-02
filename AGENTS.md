@@ -15,7 +15,7 @@ Guide for code agents working on this repo: the source of the blog of Youssef El
 |---|---|
 | `astro.config.mjs` | Astro config (site URL, sitemap, Jekyll-compat integrations) |
 | `tools/astro-copy-static.mjs` | Integrations: copy `about/podcasts`, `updates*`, `labs` into `dist/`; flatten `slug.html/index.html` → `slug.html` |
-| `src/content/posts/` | Posts `YYYY-MM-DD-slug.md` → URL `/YYYY/MM/DD/slug.html` (same as Jekyll). Front matter: `title`, `seo_title` (optional full `<title>`, <= 60 chars), `description` (<= 160), `og_image_url` (optional, 1200x630; default `public/images/og-default.png`), `lang` (EN/FR), `topics` (list of keys from `src/lib/topics.ts`, rendered as clickable chips and `/topics/<slug>/` pages), `draft`. Social card sources: `tools/og-*.html` (screenshot with headless Chrome) |
+| `src/content/posts/` | Posts `YYYY-MM-DD-slug.md` → URL `/YYYY/MM/DD/slug.html` (same as Jekyll). Front matter: `title`, `seo_title` (optional full `<title>`, <= 60 chars), `description` (<= 160), `og_image_url` (optional, 1200x630; default `public/images/og-default.png`), `updated` (optional date when an article is materially revised: dateModified, visible "Updated" date), `lang` (EN/FR), `topics` (list of keys from `src/lib/topics.ts`, rendered as clickable chips and `/topics/<slug>/` pages), `draft`. Social card sources: `tools/og-*.html` (screenshot with headless Chrome) |
 | `src/content.config.ts` | Posts schema (validated at build) |
 | `src/layouts/` | `Base.astro` (head, GTM, feeds, nav), `Post.astro`, `Page.astro` (md pages) |
 | `src/pages/` | `index.astro` (home: latest article featured automatically), `topics/[topic].astro`, `about/`, `contact/`, `archive/`, `projects/`, post route, `atom.xml.ts` |
@@ -67,6 +67,12 @@ python3 tools/podcast_publish.py "<YOUTUBE_URL>" --podcast saidkamli --dry-run
 - Commits: conventional-commit format (`feat|fix|docs|chore: ...`); podcast commits stay `podcast: publish ...`.
 - `.gitignore` excludes `node_modules/`, `dist/`, `.astro/`, `.venv-podcast/`, `__pycache__/`, `src/GeneralPreferencePage.java`, `tests/test_podcast_tools.py` (**note**: the latter is ignored yet CI depends on it; use `git add -f` if modified).
 - Dependabot: weekly npm + monthly GitHub Actions (major versions ignored for npm).
+
+## AI / search discovery
+
+- `robots.txt` allows every crawler (search and AI) on purpose; sitemap at `/sitemap-index.xml`.
+- `/atom.xml` is RSS 2.0 with the full article text (`content:encoded`, local URLs made absolute).
+- IndexNow: key file `public/<32 hex>.txt` (public by design). `tools/indexnow.mjs` runs after each deploy (job `indexnow`, non-blocking) and submits the articles added/modified in the last commit + home + feed. Dry run: `node tools/indexnow.mjs --dry-run`. Bing Webmaster Tools registration is manual.
 
 ## Pitfalls / Warnings
 

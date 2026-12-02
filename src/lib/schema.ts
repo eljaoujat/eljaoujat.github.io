@@ -30,10 +30,11 @@ interface BlogPostingInput {
   description?: string;
   image: string;
   date: Date;
+  updated?: Date;
   lang: 'EN' | 'FR';
 }
 
-export function blogPostingSchema({ url, title, description, image, date, lang }: BlogPostingInput) {
+export function blogPostingSchema({ url, title, description, image, date, updated, lang }: BlogPostingInput) {
   const iso = date.toISOString();
   return {
     '@context': 'https://schema.org',
@@ -43,7 +44,7 @@ export function blogPostingSchema({ url, title, description, image, date, lang }
     description,
     image,
     datePublished: iso,
-    dateModified: iso,
+    dateModified: (updated ?? date).toISOString(),
     inLanguage: lang === 'FR' ? 'fr' : 'en',
     author: { '@id': personId },
     publisher: { '@id': personId },

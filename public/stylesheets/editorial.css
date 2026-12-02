@@ -352,6 +352,11 @@ body.ye-site.dark-mode {
   margin: 10px 0 24px;
   color: var(--ye-ink);
 }
+.ye-article .ye-kicker a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .ye-article .ye-kicker {
   margin-bottom: 6px;
 }
