@@ -64,15 +64,16 @@ const canonical = new URL(Astro.url.pathname.replace(/\.html\/$/, '.html'), Astr
   <link rel="alternate" type="application/rss+xml" title="farid_ansari" href="https://raw.githubusercontent.com/eljoujat/eljoujat.github.io/master/about/podcasts/ansarifeed.xml" />
   <link rel="alternate" type="application/rss+xml" title="said_kamli" href="https://raw.githubusercontent.com/eljoujat/eljoujat.github.io/master/about/podcasts/saidkamlifeed.xml" />
   <link rel="alternate" type="application/rss+xml" title={SITE_NAME} href="/atom.xml" />
-  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="shortcut icon" href="/favicon.ico" sizes="48x48" />
   {[57, 60, 72, 76, 114, 120, 144, 152, 180].map((s) => <link rel="apple-touch-icon" sizes={`${s}x${s}`} href={`/favicons/apple-icon-${s}x${s}.png`} />)}
   <link rel="icon" type="image/png" sizes="192x192" href="/favicons/android-icon-192x192.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png" />
   <link rel="icon" type="image/png" sizes="96x96" href="/favicons/favicon-96x96.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png" />
-  <meta name="msapplication-TileColor" content="#ffffff" />
+  <meta name="msapplication-TileColor" content="#176348" />
   <meta name="msapplication-TileImage" content="/favicons/ms-icon-144x144.png" />
-  <meta name="theme-color" content="#ffffff" />
+  <meta name="theme-color" content="#176348" />
   <meta name="author" content={SITE_NAME} />
   {noindex && <meta name="robots" content="noindex, follow" />}
   <meta name="description" content={desc} />
