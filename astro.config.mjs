@@ -1,4 +1,5 @@
 import { defineConfig } from 'astro/config';
+import { unified } from '@astrojs/markdown-remark';
 import sitemap from '@astrojs/sitemap';
 import { copyStaticTrees, flattenHtmlDirs } from './tools/astro-copy-static.mjs';
 import { rehypeImgAttrs } from './tools/rehype-img-attrs.mjs';
@@ -11,7 +12,8 @@ export default defineConfig({
   site: 'https://eljoujat.github.io',
   trailingSlash: 'ignore',
   build: { format: 'directory' },
-  markdown: { rehypePlugins: [rehypeImgAttrs] },
+  // Astro 7: plugins are passed to the processor (the legacy markdown.rehypePlugins key is deprecated).
+  markdown: { processor: unified({ rehypePlugins: [rehypeImgAttrs] }) },
   integrations: [
     sitemap({
       filter: (page) => !NOINDEX_PATHS.some((p) => new URL(page).pathname === p),
