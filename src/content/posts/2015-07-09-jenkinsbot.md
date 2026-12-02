@@ -2,6 +2,7 @@
 title: "How to use Docker to build a Skype Bot controlling  Jenkins!"
 og_image_url: "https://eljoujat.github.io/images/jenkinsbot_schma.png"
 description: "How to use Docker to build a Skype Bot communicating with jenkins! "
+topics: [integration-reliability]
 lang: EN
 ---
 

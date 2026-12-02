@@ -1,12 +1,16 @@
 ---
 import Base from '../layouts/Base.astro';
+import TopicLinks from '../components/TopicLinks.astro';
 import { getPosts } from '../lib/posts';
 import { websiteSchema, personSchema } from '../lib/schema';
+import { TOPICS, TOPIC_SLUGS, topicUrl } from '../lib/topics';
 
-const FEATURED_URL = '/2015/04/24/impex-editor.html';
-const posts = await getPosts();
-const featured = posts.find((p) => p.url === FEATURED_URL);
-const others = posts.filter((p) => p.url !== FEATURED_URL).slice(0, 6);
+const ARCHIVE_LIMIT = 6;
+const posts = await getPosts(); // newest first
+const [latest, ...older] = posts;
+const archive = older.slice(0, ARCHIVE_LIMIT);
+const topicCount = (slug: (typeof TOPIC_SLUGS)[number]) => posts.filter((p) => p.data.topics.includes(slug)).length;
+const latestDate = latest?.date.toLocaleDateString(latest.data.lang === 'FR' ? 'fr-FR' : 'en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 ---
 <Base
   title="Youssef El Jaoujat — Solution Architecture & E-commerce"
@@ -22,24 +26,27 @@ const others = posts.filter((p) => p.url !== FEATURED_URL).slice(0, 6);
 
   <div class="ye-grid">
     <div>
-      {featured && (
-        <article class="ye-feature">
-          <div class="ye-label">Selected from the archives &middot; {featured.date.getUTCFullYear()} &middot; {featured.data.lang}</div>
-          <h2>Writing SAP-Hybris ImpEx with Style</h2>
-          <p>An Eclipse plugin for working with ImpEx: syntax highlighting, content assistance and integration with SAP Hybris.</p>
-          <a class="ye-read" href={featured.url}>Read the article &rarr;</a>
+      {latest && (
+        <article class="ye-feature ye-feature--latest">
+          <div class="ye-label">Latest article &middot; {latestDate} &middot; {latest.data.lang}</div>
+          <h2><a href={latest.url}>{latest.data.title}</a></h2>
+          {latest.data.description && <p>{latest.data.description}</p>}
+          <TopicLinks topics={latest.data.topics} />
+          <a class="ye-read" href={latest.url}>Read the article &rarr;</a>
         </article>
       )}
 
-      <section class="ye-archive">
-        <h3>From the archives</h3>
-        {others.map((post) => (
-          <div class="ye-row">
-            <span class="ye-date">{post.date.getUTCFullYear()}</span>
-            <a href={post.url}>{post.data.title} <span class="ye-status">&middot; {post.data.lang}</span></a>
-          </div>
-        ))}
-      </section>
+      {archive.length > 0 && (
+        <section class="ye-archive">
+          <h3>From the archives</h3>
+          {archive.map((post) => (
+            <div class="ye-row">
+              <span class="ye-date">{post.date.getUTCFullYear()}</span>
+              <a href={post.url}>{post.data.title} <span class="ye-status">&middot; {post.data.lang}</span></a>
+            </div>
+          ))}
+        </section>
+      )}
     </div>
 
     <aside>
@@ -49,9 +56,9 @@ const others = posts.filter((p) => p.url !== FEATURED_URL).slice(0, 6);
 
       <h3 style="margin-top:24px">Topics</h3>
       <ul class="ye-topics">
-        <li>Architecture decisions</li>
-        <li>Integration &amp; reliability</li>
-        <li>Applied AI</li>
+        {TOPIC_SLUGS.map((slug) => (
+          <li><a href={topicUrl(slug)}>{TOPICS[slug].label}</a> <span class="ye-count">{topicCount(slug)}</span></li>
+        ))}
       </ul>
     </aside>
   </div>

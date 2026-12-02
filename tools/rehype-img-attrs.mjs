@@ -4,10 +4,13 @@ import { imageSize } from 'image-size';
 
 /**
  * Rehype plugin: for local images served from /public (src="/images/..."),
- * add width/height (reserves layout space, avoids CLS) and lazy loading.
+ * add width/height (reserves layout space, avoids CLS) and loading hints.
+ * The first image of a document is the likely LCP element: it is loaded eagerly
+ * with a high fetch priority; the others are lazy.
  */
 export function rehypeImgAttrs() {
   return (tree) => {
+    let first = true;
     const visit = (node) => {
       if (node.type === 'element' && node.tagName === 'img') {
         const src = node.properties?.src;
@@ -21,7 +24,13 @@ export function rehypeImgAttrs() {
             throw new Error(`rehype-img-attrs: cannot read image ${file}: ${err.message}`);
           }
         }
-        node.properties.loading = 'lazy';
+        if (first) {
+          node.properties.loading = 'eager';
+          node.properties.fetchpriority = 'high';
+          first = false;
+        } else {
+          node.properties.loading = 'lazy';
+        }
         node.properties.decoding = 'async';
       }
       (node.children ?? []).forEach(visit);

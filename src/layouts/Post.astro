@@ -1,6 +1,7 @@
 ---
 import Base from './Base.astro';
 import type { Post } from '../lib/posts';
+import TopicLinks from '../components/TopicLinks.astro';
 import { blogPostingSchema, breadcrumbSchema, person } from '../lib/schema';
 interface Props { post: Post; }
 const { post } = Astro.props;
@@ -15,10 +16,11 @@ const jsonLd = [
   ]),
 ];
 ---
-<Base title={post.data.title} seoTitle={post.data.seo_title} description={post.data.description} ogImage={post.data.og_image_url} date={post.date} type="article" nav="writing" lang={post.data.lang} jsonLd={jsonLd}>
+<Base title={post.data.title} seoTitle={post.data.seo_title} description={post.data.description} ogImage={post.data.og_image_url} date={post.date} type="article" nav="writing" lang={post.data.lang} postTopics={post.data.topics} jsonLd={jsonLd}>
   <article class="ye-article">
     <div class="ye-kicker">{kicker}</div>
     <h1>{post.data.title}</h1>
+    <TopicLinks topics={post.data.topics} />
     <div class="ye-article-body"><slot /></div>
   </article>
 </Base>
