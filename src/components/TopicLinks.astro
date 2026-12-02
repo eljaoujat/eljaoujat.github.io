@@ -1,0 +1,10 @@
+---
+import { TOPICS, topicUrl, type TopicSlug } from '../lib/topics';
+interface Props { topics: TopicSlug[]; }
+const { topics } = Astro.props;
+---
+{topics.length > 0 && (
+  <ul class="ye-topic-links" aria-label="Topics">
+    {topics.map((slug) => <li><a href={topicUrl(slug)}>{TOPICS[slug].label}</a></li>)}
+  </ul>
+)}

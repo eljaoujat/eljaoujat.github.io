@@ -15,10 +15,10 @@ Guide for code agents working on this repo: the source of the blog of Youssef El
 |---|---|
 | `astro.config.mjs` | Astro config (site URL, sitemap, Jekyll-compat integrations) |
 | `tools/astro-copy-static.mjs` | Integrations: copy `about/podcasts`, `updates*`, `labs` into `dist/`; flatten `slug.html/index.html` → `slug.html` |
-| `src/content/posts/` | Posts `YYYY-MM-DD-slug.md` → URL `/YYYY/MM/DD/slug.html` (same as Jekyll). Front matter: `title`, `seo_title` (optional full `<title>`, <= 60 chars), `description` (<= 160), `og_image_url` (optional, 1200x630; default `public/images/og-default.png`), `lang` (EN/FR), `draft`. Social card sources: `tools/og-*.html` (screenshot with headless Chrome) |
+| `src/content/posts/` | Posts `YYYY-MM-DD-slug.md` → URL `/YYYY/MM/DD/slug.html` (same as Jekyll). Front matter: `title`, `seo_title` (optional full `<title>`, <= 60 chars), `description` (<= 160), `og_image_url` (optional, 1200x630; default `public/images/og-default.png`), `lang` (EN/FR), `topics` (list of keys from `src/lib/topics.ts`, rendered as clickable chips and `/topics/<slug>/` pages), `draft`. Social card sources: `tools/og-*.html` (screenshot with headless Chrome) |
 | `src/content.config.ts` | Posts schema (validated at build) |
 | `src/layouts/` | `Base.astro` (head, GTM, feeds, nav), `Post.astro`, `Page.astro` (md pages) |
-| `src/pages/` | `index.astro` (home, `FEATURED_URL`), `about/`, `contact/`, `archive/`, `projects/`, post route, `atom.xml.ts` |
+| `src/pages/` | `index.astro` (home: latest article featured automatically), `topics/[topic].astro`, `about/`, `contact/`, `archive/`, `projects/`, post route, `atom.xml.ts` |
 | `public/` | Served as-is: `images/`, `favicons/`, `stylesheets/` (`editorial.css`, `ye-*` classes), `podcast/index.html` (standalone page), `404.html`, `robots.txt` |
 | `about/podcasts/` | Podcast feeds + manifests (**not moved**, copied to `dist/` at build) |
 | `updates/`, `updates_thycho/`, `labs/` | Eclipse p2 repos / archives. **Do not edit by hand** (copied to `dist/` at build) |
@@ -72,7 +72,7 @@ python3 tools/podcast_publish.py "<YOUTUBE_URL>" --podcast saidkamli --dry-run
 
 - Never commit secrets (archive.org config lives in `~/.config/internetarchive/ia.ini`).
 - Don't rename/move feed files: their public URLs are registered with podcast apps.
-- Changing a post's filename (date/slug) breaks its URL and `FEATURED_URL` in `src/pages/index.astro`.
+- Changing a post's filename (date/slug) breaks its URL.
 - Run `npm run check && npm run build` before pushing site changes; unit tests + validation before pushing feed changes.
 - `updates/` and `updates_thycho/` are consumed by Eclipse: any partial modification corrupts the installation.
 - GitHub repo setting required once: Settings → Pages → Source = **GitHub Actions**.
