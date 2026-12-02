@@ -1,5 +1,6 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
+import { TOPIC_SLUGS } from './lib/topics';
 
 const posts = defineCollection({
   // Files keep the Jekyll naming: YYYY-MM-DD-slug.md
@@ -11,6 +12,8 @@ const posts = defineCollection({
     description: z.string().optional(),
     og_image_url: z.string().optional(),
     lang: z.enum(['EN', 'FR']).default('EN'),
+    // Clickable topics: must be keys of src/lib/topics.ts
+    topics: z.array(z.enum(TOPIC_SLUGS)).default([]),
     draft: z.boolean().default(false),
   }),
 });
