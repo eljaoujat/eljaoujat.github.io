@@ -10,17 +10,18 @@ interface Props {
   nav?: 'writing' | 'about' | 'contact' | '';
   wide?: boolean;
   lang?: 'EN' | 'FR';
+  postTopics?: string[];
   noindex?: boolean;
   jsonLd?: Record<string, unknown>[];
 }
 const SITE_NAME = 'Youssef El Jaoujat';
 const DEFAULT_DESC =
   'Youssef El Jaoujat — Solution Architect (La Poste), e-commerce & SAP Commerce Cloud expert. Articles on architecture, automation and software engineering.';
-const { title, seoTitle, description = DEFAULT_DESC, ogImage, date, type = 'website', nav = '', wide = false, lang = 'EN', noindex = false, jsonLd = [] } = Astro.props;
+const { title, seoTitle, description = DEFAULT_DESC, ogImage, date, type = 'website', nav = '', wide = false, lang = 'EN', postTopics = [], noindex = false, jsonLd = [] } = Astro.props;
 const SITE = Astro.site!;
 const path = Astro.url.pathname;
 const contentGroup = type === 'article' && date ? 'article' : path === '/' ? 'home' : path.startsWith('/topics/') ? 'topic' : 'page';
-const pageParams = { content_group: contentGroup, ...(contentGroup === 'article' ? { post_lang: lang } : {}) };
+const pageParams = { content_group: contentGroup, ...(contentGroup === 'article' ? { post_lang: lang, ...(postTopics.length ? { post_topics: postTopics.join(',') } : {}) } : {}) };
 const htmlLang = lang === 'FR' ? 'fr' : 'en';
 const ogLocale = lang === 'FR' ? 'fr_FR' : 'en_GB';
 // Absolute https URL for social cards (some front matter still has http:// or relative paths).
