@@ -9,7 +9,7 @@ const NOINDEX_PATHS = ['/archive/', '/projects/'];
 
 // Jekyll permalinks kept: /YYYY/MM/DD/slug.html, /about/, /contact/ ...
 export default defineConfig({
-  site: 'https://eljoujat.github.io',
+  site: 'https://eljaoujat.com',
   trailingSlash: 'ignore',
   build: { format: 'directory' },
   // Astro 7: plugins are passed to the processor (the legacy markdown.rehypePlugins key is deprecated).

@@ -7,7 +7,7 @@
 import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync } from 'node:fs';
 
-const HOST = 'eljoujat.github.io';
+const HOST = 'eljaoujat.com';
 const ENDPOINT = 'https://api.indexnow.org/indexnow';
 const KEY_FILE = /^[a-f0-9]{32}\.txt$/;
 const POST_FILE = /^src\/content\/posts\/(\d{4})-(\d{2})-(\d{2})-(.+)\.md$/;

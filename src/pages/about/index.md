@@ -19,4 +19,4 @@ My roots are in Java engineering: web applications with Spring, Spring MVC, Spri
 
 I started this blog in 2015 to share my interest in programming languages and mathematics. It has since become a place for architecture notes, in English and in French. Older articles are kept as they were written, so some of them reflect the tools and practices of their time.
 
-You can find everything on the [writing page](/), or reach me through the [contact page](/contact/), on [LinkedIn](https://www.linkedin.com/in/eljaoujat) or on [GitHub](https://github.com/eljoujat).
+You can find everything on the [writing page](/), or reach me through the [contact page](/contact/), on [LinkedIn](https://www.linkedin.com/in/eljaoujat) or on [GitHub](https://github.com/eljaoujat).

@@ -16,7 +16,7 @@ const READ_MIN_SECONDS = 30;
 function contactMethod(href: string): string | null {
   if (href.startsWith('mailto:')) return 'email';
   if (href.includes('linkedin.com/in/')) return 'linkedin';
-  if (href.includes('github.com/eljoujat')) return 'github';
+  if (href.includes('github.com/eljaoujat') || href.includes('github.com/eljoujat')) return 'github';
   return null;
 }
 
