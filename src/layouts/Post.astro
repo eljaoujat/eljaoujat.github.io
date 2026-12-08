@@ -11,7 +11,7 @@ const kicker = formatDate(post.date);
 const updated = post.data.updated;
 const labels = post.data.lang === 'FR' ? { by: 'Par', updated: 'Mis à jour le' } : { by: 'By', updated: 'Updated' };
 const url = new URL(post.url, Astro.site).href;
-const image = new URL((post.data.og_image_url ?? '/images/og-default.png').replace(/^http:\/\/eljoujat\.github\.io/, 'https://eljoujat.github.io'), Astro.site).href;
+const image = new URL((post.data.og_image_url ?? '/images/og-default.png').replace(/^https?:\/\/(eljoujat|eljaoujat)\.github\.io/, 'https://eljaoujat.com'), Astro.site).href;
 const jsonLd = [
   { ...blogPostingSchema({ url, title: post.data.title, description: post.data.description, image, date: post.date, updated, lang: post.data.lang }), author: person, publisher: person },
   breadcrumbSchema([

@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Guide for code agents working on this repo: the source of the blog of Youssef El Jaoujat, published with **GitHub Pages** at https://eljoujat.github.io/.
+Guide for code agents working on this repo: the source of the blog of Youssef El Jaoujat, published with **GitHub Pages** at https://eljaoujat.com/ (custom domain; GitHub account `eljaoujat`).
 
 ## Overview
 

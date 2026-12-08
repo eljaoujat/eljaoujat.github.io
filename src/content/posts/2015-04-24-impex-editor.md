@@ -1,6 +1,6 @@
 ---
 title: "Writing SAP-Hybris Impex with Style !"
-og_image_url: "https://eljoujat.github.io/images/impex/image004.jpg"
+og_image_url: "https://eljaoujat.com/images/impex/image004.jpg"
 description: "Writing SAP-Hybris Impex with style: An eclipse plugin that will change the way you work with Impex."
 lang: EN
 ---
@@ -90,11 +90,11 @@ The auto-completion is the most liked feature. Since I have stored the data defi
 
 ## Install the plugin:
 
-To install the plugin, just open your Eclipse, click **Help > Install New Software…** and enter the URL [http://eljoujat.github.io/updates/](http://eljoujat.github.io/updates/).
+To install the plugin, just open your Eclipse, click **Help > Install New Software…** and enter the URL [https://eljaoujat.com/updates/](https://eljaoujat.com/updates/).
 
 Or:
 
-Just copy the latest release from here: [Impex Editor releases](https://github.com/eljoujat/eclipseimpexeditor/releases) to the `dropins` folder under the Eclipse directory, restart Eclipse, and enjoy :)
+Just copy the latest release from here: [Impex Editor releases](https://github.com/eljaoujat/eclipseimpexeditor/releases) to the `dropins` folder under the Eclipse directory, restart Eclipse, and enjoy :)
 
 ## What's next:
 
@@ -108,7 +108,7 @@ Other features I'm working on are:
 
 ## Code Source Repos:
 
-[The code source repo is available here](https://github.com/eljoujat/eclipseimpexeditor).
+[The code source repo is available here](https://github.com/eljaoujat/eclipseimpexeditor).
 
 
 > “I believe that there is always another way to do it, and I hope that you let me know.”

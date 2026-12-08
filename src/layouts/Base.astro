@@ -26,7 +26,7 @@ const pageParams = { content_group: contentGroup, ...(contentGroup === 'article'
 const htmlLang = lang === 'FR' ? 'fr' : 'en';
 const ogLocale = lang === 'FR' ? 'fr_FR' : 'en_GB';
 // Absolute https URL for social cards (some front matter still has http:// or relative paths).
-const absolute = (u: string) => new URL(u.replace(/^http:\/\/eljoujat\.github\.io/, 'https://eljoujat.github.io'), SITE).href;
+const absolute = (u: string) => new URL(u.replace(/^https?:\/\/(eljoujat|eljaoujat)\.github\.io/, 'https://eljaoujat.com'), SITE).href;
 const DEFAULT_OG_IMAGE = '/images/og-default.png';
 const socialImage = absolute(ogImage ?? DEFAULT_OG_IMAGE);
 const socialTitle = title ?? SITE_NAME;
@@ -109,7 +109,7 @@ const canonical = new URL(Astro.url.pathname.replace(/\.html\/$/, '.html'), Astr
         <a href="/" aria-current={nav === 'writing' ? 'page' : undefined}>Writing</a>
         <a href="/about/" aria-current={nav === 'about' ? 'page' : undefined}>About</a>
         <a href="/contact/" aria-current={nav === 'contact' ? 'page' : undefined}>Contact</a>
-        <a class="ye-external" href="https://github.com/eljoujat" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
+        <a class="ye-external" href="https://github.com/eljaoujat" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
       </nav>
     </header>
     <main id="ye-main"><slot /></main>

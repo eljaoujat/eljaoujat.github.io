@@ -1,6 +1,6 @@
 ---
 title: How did I write my first post?
-og_image_url: 'http://eljoujat.github.io/images/blogger_joke.jpg'
+og_image_url: 'https://eljaoujat.com/images/blogger_joke.jpg'
 description: 'A step by step guide on how to create your blog with Github and Jekyll '
 lang: EN
 ---
@@ -81,13 +81,13 @@ I defined two layouts:
 - The default layout for the pages (header, footer, sidebars, comments section).
 - The post layout, which includes the default layout.
 
-[Code source](https://github.com/eljoujat/eljoujat.github.io/tree/master/_layouts)
+[Code source](https://github.com/eljaoujat/eljaoujat.github.io/tree/master/_layouts)
 
 ### Includes:
 
 I used this feature to include Google Analytics code and the [Disqus comments engine](https://disqus.com/).
 
-[Code source](https://github.com/eljoujat/eljoujat.github.io/tree/master/_includes)
+[Code source](https://github.com/eljaoujat/eljaoujat.github.io/tree/master/_includes)
 
 ### Write the first post
 

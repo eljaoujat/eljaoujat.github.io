@@ -1,4 +1,4 @@
-const SITE = 'https://eljoujat.github.io';
+const SITE = 'https://eljaoujat.com';
 
 export const personId = `${SITE}/about/#person`;
 
@@ -9,7 +9,7 @@ export const person = {
   url: `${SITE}/about/`,
   jobTitle: 'Solution Architect',
   worksFor: { '@type': 'Organization', name: 'La Poste' },
-  sameAs: ['https://github.com/eljoujat', 'https://www.linkedin.com/in/eljaoujat'],
+  sameAs: ['https://github.com/eljaoujat', 'https://www.linkedin.com/in/eljaoujat'],
 };
 
 export const websiteSchema = {
